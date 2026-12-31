@@ -1,3 +1,11 @@
+# Service discovery
+
+ScreencastApp can use a configured CLEVER-Service URL such as `https://clever.closed-loop.biz`. Manual configuration is the path for another LAN, VLAN, or internet connection. UDP and `/24` HTTP scans remain available for local discovery.
+
+HTTPS connections to CLEVER-Service verify the server certificate. A certificate error is reported to the operator. ScreencastApp does not turn certificate validation off.
+
+WebRTC audio loads ICE servers from `GET /api/webrtc/ice-config`. TURN credentials are issued only to an authenticated caller. Direct media can still fail across NAT even when the HTTPS registration heartbeat succeeds.
+
 # LAN discovery
 
 ScreencastApp finds CLEVER-Service with the existing UDP protocol (`clever-service-discover` probes and `clever-service` announcements on UDP **8842**). It does not use mDNS as the primary mechanism.

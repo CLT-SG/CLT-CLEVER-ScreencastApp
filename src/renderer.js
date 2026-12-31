@@ -660,7 +660,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const port = parseInt(document.getElementById('service-port').value, 10);
       const protocol = document.getElementById('service-protocol').value;
       if (!host) {
-        showNotification('Enter a CLEVER-Service hostname or IP address', 'warning');
+        showNotification('Enter a CLEVER-Service URL, hostname, or IP address', 'warning');
         return;
       }
       window.api.saveServiceConfig({ mode: 'manual', host, port, protocol }).then((snapshot) => {
