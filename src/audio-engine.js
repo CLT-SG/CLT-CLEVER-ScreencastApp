@@ -259,12 +259,29 @@
     reportStatus('enabled')
   }
 
+  async function loadIceServers() {
+    const fallback = [{ urls: 'stun:stun.l.google.com:19302' }]
+    try {
+      const base = window.audioHost && audioHost.serviceBaseUrl ? await audioHost.serviceBaseUrl() : ''
+      if (!base) return fallback
+      const response = await fetch(String(base).replace(/\/$/, '') + '/api/webrtc/ice-config', {
+        headers: { Accept: 'application/json' }
+      })
+      if (!response.ok) return fallback
+      const data = await response.json()
+      return (data && Array.isArray(data.iceServers) && data.iceServers.length) ? data.iceServers : fallback
+    } catch (err) {
+      log('warn', 'ICE server lookup failed: ' + (err && err.message))
+      return fallback
+    }
+  }
+
   async function ensurePeer(clientId) {
     if (peers.has(clientId)) {
       return peers.get(clientId)
     }
     const pc = new RTCPeerConnection({
-      iceServers: [],
+      iceServers: await loadIceServers(),
       bundlePolicy: 'max-bundle',
       rtcpMuxPolicy: 'require'
     })

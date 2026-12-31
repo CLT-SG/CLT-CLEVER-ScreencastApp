@@ -914,6 +914,13 @@ try {
         return applyAudioSetting(null, null, partial)
       })
 
+      ipcMain.handle('audio-service-base-url', () => {
+        if (!connectionManager || typeof connectionManager.serviceBaseUrl !== 'function') {
+          return ''
+        }
+        return connectionManager.serviceBaseUrl()
+      })
+
       ipcMain.on('audio-engine-ready', () => {
         if (audioBridge) audioBridge.handleEngineIpc('audio-engine-ready')
       })

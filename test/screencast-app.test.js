@@ -65,6 +65,16 @@ test('manual config takes priority and persists', () => {
   assert.equal(loaded.host, 'clever.local')
   assert.equal(loaded.mode, 'manual')
   assert.equal(isManualConfigured(normalizeConfig({ mode: 'auto', host: 'x' })), false)
+  const remote = normalizeConfig({ mode: 'manual', host: 'https://clever.closed-loop.biz' })
+  assert.equal(remote.host, 'clever.closed-loop.biz')
+  assert.equal(remote.protocol, 'https')
+  assert.equal(remote.port, 443)
+  assert.equal(serviceBaseUrl(remote), 'https://clever.closed-loop.biz:443')
+  const registration = fs.readFileSync(path.join(__dirname, '../lib/registration.js'), 'utf8')
+  assert.match(registration, /rejectUnauthorized: true/)
+  assert.doesNotMatch(registration, /rejectUnauthorized: false/)
+  const audio = fs.readFileSync(path.join(__dirname, '../src/audio-engine.js'), 'utf8')
+  assert.match(audio, /\/api\/webrtc\/ice-config/)
 })
 
 test('discovery announcement parsing ignores other UDP traffic', () => {
