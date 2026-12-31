@@ -2,6 +2,8 @@
 
 ScreencastApp finds CLEVER-Service with the existing UDP protocol (`clever-service-discover` probes and `clever-service` announcements on UDP **8842**). It does not use mDNS as the primary mechanism.
 
+After registration, ScreencastApp stores an endpoint secret from CLEVER-Service. Later heartbeat responses may include a signed server endpoint. The app applies that update only when the signature matches. Unsigned announcements cannot rewrite a saved server address.
+
 ## Why localhost worked and `192.168.1.x` did not
 
 Discovery was never limited to `127.0.0.1` as a probe target. Two defects made remote LAN servers look unreachable:
